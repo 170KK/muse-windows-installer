@@ -6,8 +6,8 @@
 
 1. 保持能正常访问微软服务和 Muse 的网络连接。如果使用代理，请先开启系统代理或已配置的网络模式。
 2. 点击 [下载 Windows x64 一键安装包](https://github.com/170KK/muse-windows-installer/releases/latest/download/Muse-OneClick-Windows-x64.zip)（测试版，约 11 MB），右键选择「全部解压」。如果使用 WinRAR，打开 ZIP 后点「解压到」→「确定」，再打开下载目录中的同名文件夹。不要在压缩包窗口里直接运行。
-3. 打开解压后的文件夹，双击 **Install.cmd**。如果系统隐藏扩展名，找灰色齿轮图标的 **Install**，不要点蓝色的 Install-Muse 或解压里面的 Python 包。运行前请核实发布来源和脚本内容。留出约 2 GB 可用空间。下载时不要关窗口，看到微软系统确认时请核对发布者。
-4. 等待 Muse 窗口打开，按官方页面提示自行登录。以后在开始菜单搜索 Muse 即可。软件安装位置由 Windows 管理。
+3. 打开解压后的文件夹，双击 **一键安装启动器.cmd**。如果系统隐藏扩展名，找灰色齿轮图标的 **一键安装启动器**，不要点蓝色的 Install-Muse 或解压里面的 Python 包。运行前请核实发布来源和脚本内容。留出约 2 GB 可用空间。下载时不要关窗口，看到微软系统确认时请核对发布者。
+4. 等待 Muse 窗口打开，按官方页面提示自行登录。看到「欢迎使用 Muse」和「登录」按钮，就表示客户端已经启动。以后在开始菜单搜索 Muse 即可，无需再次运行安装器。软件安装位置由 Windows 管理。
 
 无需另装 Python、Git、Node.js 或 WinGet。安装器检查当前用户的 Muse、Windows App Runtime 2、WebView2，只下载缺少的组件。已装好时再次运行会检查窗口，不重复安装。不会自动升级已有 Muse，不会卸载其他程序。
 
@@ -32,7 +32,7 @@
 
 ## 给维护者
 
-发布版附带 Python 官方 [3.12.10 x64 便携包](https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip)，许可见包内 LICENSE.txt。源码版不含便携包，会在需要时从 python.org 获取，二者都先校验固定 SHA-256，再解压到临时目录。无需修改系统 PATH。制作发布版时，将上述原始 ZIP 保持原名放在 Install.cmd 旁，连同源文件一起打包即可。请勿打包 Muse 安装包、个人日志或配置。
+发布版附带 Python 官方 [3.12.10 x64 便携包](https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip)，许可见包内 LICENSE.txt。源码版不含便携包，会在需要时从 python.org 获取，二者都先校验固定 SHA-256，再解压到临时目录。无需修改系统 PATH。制作发布版时，将上述原始 ZIP 保持原名放在 一键安装启动器.cmd 旁，连同源文件一起打包即可。请勿打包 Muse 安装包、个人日志或配置。
 
 产品 ID 为 9PPFK9B2FP5M，包名 Facebook.Muse。通过微软更新服务查询 x64 Retail 元数据，获取临时地址和 SHA-256。微软 CDN 有时返回 HTTP，文件必须匹配通过 HTTPS 获取的摘要，并通过签名、发布者和应用身份检查。微软运行库安装前检查微软签名。更新接口或发布者变化可能需要维护脚本。脚本不改地区、代理、网卡 DNS 或永久执行策略。CMD 中的 Bypass 仅作用于本次 PowerShell 进程。
 
