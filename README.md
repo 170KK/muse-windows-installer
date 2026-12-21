@@ -5,8 +5,8 @@
 ## 给第一次安装的人
 
 1. 保持能正常访问微软服务和 Muse 的网络连接。如果使用代理，请先开启系统代理或已配置的网络模式。
-2. 点击 [下载 Windows x64 一键安装包](https://github.com/170KK/muse-windows-installer/releases/latest/download/Muse-OneClick-Windows-x64.zip)（测试版，约 11 MB），右键选择「全部解压」。不要在压缩包窗口里直接运行。
-3. 打开解压后的文件夹，双击 **Install.cmd**。运行前请核实发布来源和脚本内容。留出约 2 GB 可用空间。下载时不要关窗口，看到微软系统确认时请核对发布者。
+2. 点击 [下载 Windows x64 一键安装包](https://github.com/170KK/muse-windows-installer/releases/latest/download/Muse-OneClick-Windows-x64.zip)（测试版，约 11 MB），右键选择「全部解压」。如果使用 WinRAR，打开 ZIP 后点「解压到」→「确定」，再打开下载目录中的同名文件夹。不要在压缩包窗口里直接运行。
+3. 打开解压后的文件夹，双击 **Install.cmd**。如果系统隐藏扩展名，找灰色齿轮图标的 **Install**，不要点蓝色的 Install-Muse 或解压里面的 Python 包。运行前请核实发布来源和脚本内容。留出约 2 GB 可用空间。下载时不要关窗口，看到微软系统确认时请核对发布者。
 4. 等待 Muse 窗口打开，按官方页面提示自行登录。以后在开始菜单搜索 Muse 即可。软件安装位置由 Windows 管理。
 
 无需另装 Python、Git、Node.js 或 WinGet。安装器检查当前用户的 Muse、Windows App Runtime 2、WebView2，只下载缺少的组件。已装好时再次运行会检查窗口，不重复安装。不会自动升级已有 Muse，不会卸载其他程序。
