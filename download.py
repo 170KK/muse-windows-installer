@@ -116,11 +116,16 @@ def fetch(url, body=None, timeout=10, redirects=3):
                     data = r.read()
                 else:
                     data = bytearray()
+                    total = int(r.getheader("Content-Length") or 0)
                     while chunk := r.read(1024 * 1024):
                         data.extend(chunk)
-                        if len(data) % (10 * 1024 * 1024) == 0:
-                            print("\r%d MB" % (len(data) // 1048576), end="", flush=True)
-                    print("\r%d MB  " % (len(data) // 1048576), flush=True)
+                        progress = f"{len(data) / 1048576:.1f} MB"
+                        if total > 0:
+                            progress += f" / {total / 1048576:.1f} MB ({100 * len(data) // total}%)"
+                        print("\r" + progress, end="", flush=True)
+                    print(flush=True)
+                    if total and len(data) != total:
+                        raise ValueError("Incomplete download")
                 if body and b"Envelope" not in data:
                     continue
                 working[host] = route
